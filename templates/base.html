@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101d2b">
+    <title>{{ title }} · Mispisit</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/vendor/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/app.css') }}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="/">
+            <span class="brand-mark">m.</span>
+            <span><b>MISPISIT</b><small>ART SCHOOL INSIGHTS</small></span>
+        </a>
+
+        <div class="sidebar-label">РАБОЧАЯ ОБЛАСТЬ</div>
+        <nav class="side-nav">
+            <a href="/" class="side-link {% if active == 'home' %}active{% endif %}">
+                <span class="nav-icon">⌂</span><span>Главная</span>
+            </a>
+            <a href="/stats" class="side-link {% if active == 'stats' %}active{% endif %}">
+                <span class="nav-icon">◫</span><span>Обзор</span>
+            </a>
+            <a href="/lessons" class="side-link {% if active == 'lessons' %}active{% endif %}">
+                <span class="nav-icon">▤</span><span>Библиотека уроков</span>
+            </a>
+            <a href="/lessons/new" class="side-link {% if active == 'new' %}active{% endif %}">
+                <span class="nav-icon">＋</span><span>Добавить урок</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-note">
+                <span class="note-orb"></span>
+                <div><b>Творчество в фокусе</b><small>Данные уроков в одном месте</small></div>
+            </div>
+            <div class="sidebar-version">MISPISIT <span>v{{ version }}</span></div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <div class="mobile-brand"><span class="brand-mark">m.</span><b>MISPISIT</b></div>
+            <div class="topbar-caption">ПАНЕЛЬ УПРАВЛЕНИЯ <span>/</span> {{ title|upper }}</div>
+            <div class="topbar-right">
+                <span class="status-dot"></span><span class="online-label">Система доступна</span>
+                <div class="user-chip"><span class="user-avatar">АИ</span><span>Анна Иванова</span><span class="user-role">ПРЕПОДАВАТЕЛЬ</span></div>
+                <span class="version-chip">0.0.4</span>
+            </div>
+        </header>
+
+        <div class="page-content">
+            {% block content %}{% endblock %}
+            <footer class="page-footer">
+                <span>© 2026 Mispisit · Аналитика видеоуроков онлайн-школы живописи</span>
+                <span>Рабочая версия <b>0.0.4</b></span>
+            </footer>
+        </div>
+    </main>
+</div>
+<script src="{{ url_for('static', path='/vendor/bootstrap.bundle.min.js') }}"></script>
+<script src="{{ url_for('static', path='/js/app.js') }}"></script>
+</body>
+</html>

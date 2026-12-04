@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-intro">
+    <div><div class="eyebrow"><span class="eyebrow-line"></span> КАРТОЧКА МАТЕРИАЛА · #{{ lesson.video_id }}</div>
+    <h1>{{ lesson.title }}</h1>
+    <p class="lead-copy">Подробная информация о сохранённом видеоуроке.</p></div>
+    <a href="/lessons" class="btn btn-outline-dark">← Назад к библиотеке</a>
+</section>
+
+<div class="details-layout">
+    <section class="details-main">
+        <div class="details-cover"><span>ART SCHOOL / VIDEO LESSON</span><div>✳</div><small>{{ lesson.course }}</small></div>
+        <div class="details-description"><div class="eyebrow">ОБ УРОКЕ</div><p>{{ lesson.description or "Описание для этого урока не указано." }}</p></div>
+    </section>
+    <aside class="details-side">
+        <div class="eyebrow">ПАРАМЕТРЫ ЗАПИСИ</div>
+        <div class="detail-row"><span>ID урока</span><b>#{{ lesson.video_id }}</b></div>
+        <div class="detail-row"><span>Направление</span><b>{{ lesson.course }}</b></div>
+        <div class="detail-row"><span>Преподаватель</span><b>{{ author.fio if author else "Не указан" }}</b></div>
+        <div class="detail-row"><span>Дата добавления</span><b>{{ lesson.date }}</b></div>
+        <div class="detail-row"><span>Просмотры</span><b>{{ lesson.views }}</b></div>
+        <div class="detail-row"><span>Статус</span><b><span class="status-pill">{{ lesson.status }}</span></b></div>
+        {% if lesson.video_url %}<a class="btn btn-accent w-100 mt-4" href="{{ lesson.video_url }}" target="_blank" rel="noopener">Открыть видео ↗</a>{% endif %}
+    </aside>
+</div>
+<div class="bottom-actions"><a href="/lessons" class="btn btn-outline-dark">← К списку уроков</a><a href="/lessons/new" class="btn btn-accent">Добавить ещё урок <span>＋</span></a></div>
+{% endblock %}

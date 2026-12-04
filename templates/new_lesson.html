@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-intro">
+    <div><div class="eyebrow"><span class="eyebrow-line"></span> НОВЫЙ МАТЕРИАЛ</div>
+    <h1>Добавить видеоурок</h1>
+    <p class="lead-copy">Заполните карточку — запись будет сохранена в библиотеке.</p></div>
+    <a href="/lessons" class="btn btn-outline-dark">← К библиотеке</a>
+</section>
+
+<div class="form-layout">
+    <section class="form-panel">
+        <div class="form-panel-heading"><span class="form-step">01</span><div><h2>Информация об уроке</h2><p>Поля со звёздочкой обязательны для заполнения.</p></div></div>
+        <form method="post" action="/lessons/new" class="lesson-form">
+            <div class="mb-4">
+                <label class="form-label" for="title">Название урока <span>*</span></label>
+                <input class="form-control form-control-lg" id="title" name="title" type="text" maxlength="200" placeholder="Например, Основы акварельной живописи" required>
+                <div class="form-hint">Краткое и понятное название учебного материала.</div>
+            </div>
+            <div class="mb-4">
+                <label class="form-label" for="description">Описание</label>
+                <textarea class="form-control" id="description" name="description" rows="4" placeholder="Чему посвящён урок, какие техники будут рассмотрены..."></textarea>
+            </div>
+            <div class="mb-4">
+                <label class="form-label" for="course">Направление курса <span>*</span></label>
+                <select class="form-select form-select-lg" id="course" name="course" required>
+                    <option value="Акварель">Акварель</option>
+                    <option value="Масло">Масло</option>
+                    <option value="Карандаш">Карандаш</option>
+                    <option value="Пастель">Пастель</option>
+                    <option value="Композиция">Композиция</option>
+                </select>
+            </div>
+            <div class="mb-4">
+                <label class="form-label" for="video_url">Ссылка на видео</label>
+                <input class="form-control" id="video_url" name="video_url" type="url" placeholder="https://school-art.ru/video/12345">
+                <div class="form-hint">В текущей версии сохраняется ссылка на видео. Загрузка самого файла не реализована.</div>
+            </div>
+            <input type="hidden" name="views" value="0">
+            <div class="form-actions">
+                <a href="/lessons" class="btn btn-outline-dark">Отмена</a>
+                <button type="submit" class="btn btn-accent">Сохранить урок <span>↗</span></button>
+            </div>
+        </form>
+    </section>
+    <aside class="form-aside">
+        <div class="aside-art">✳</div>
+        <div class="eyebrow">КАК ЭТО РАБОТАЕТ</div>
+        <h3>От формы<br>до библиотеки.</h3>
+        <ol class="steps-list">
+            <li><span>1</span><div><b>Заполните карточку</b><small>Укажите название и курс урока.</small></div></li>
+            <li><span>2</span><div><b>Сохранение в БД</b><small>FastAPI передаст данные в PostgreSQL через SQLAlchemy.</small></div></li>
+            <li><span>3</span><div><b>Готово к просмотру</b><small>Новая запись появится в библиотеке уроков.</small></div></li>
+        </ol>
+        <div class="storage-label"><span class="status-dot"></span> ХРАНЕНИЕ: POSTGRESQL</div>
+    </aside>
+</div>
+{% endblock %}

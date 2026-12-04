@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="welcome-row">
+    <div>
+        <div class="eyebrow"><span class="eyebrow-line"></span> ВАША ТВОРЧЕСКАЯ АНАЛИТИКА</div>
+        <h1>Добрый день, Анна <span class="wave">✦</span></h1>
+        <p class="lead-copy">Управляйте видеоуроками и следите за наполнением учебной библиотеки.</p>
+    </div>
+    <a class="btn btn-accent" href="/lessons/new"><span class="btn-plus">＋</span> Добавить урок</a>
+</section>
+
+<section class="hero-panel">
+    <div class="hero-content">
+        <div class="hero-kicker">MISPISIT · WORKSPACE 0.0.4</div>
+        <h2>Каждый урок —<br><em>новый штрих</em> к знаниям.</h2>
+        <p>Единое пространство для материалов онлайн-школы живописи: от добавления видео до контроля библиотеки.</p>
+        <a href="/lessons" class="hero-link">Перейти к библиотеке <span>↗</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="art-ring ring-one"></div><div class="art-ring ring-two"></div>
+        <div class="art-disc"></div><div class="art-spark spark-one">✳</div>
+        <div class="art-spark spark-two">✦</div><div class="art-label">CREATE<br>LEARN<br>GROW</div>
+    </div>
+    <div class="hero-index">01 <span>/ 04</span></div>
+</section>
+
+<section class="metrics-grid">
+    <article class="metric-card metric-primary">
+        <div class="metric-top"><span>БИБЛИОТЕКА</span><span class="metric-symbol">▤</span></div>
+        <div class="metric-value">{{ lessons_count }}</div>
+        <div class="metric-caption">видеоуроков в базе данных</div>
+        <a href="/lessons">Открыть список <span>→</span></a>
+    </article>
+    <article class="metric-card">
+        <div class="metric-top"><span>ДОБАВЛЕНИЕ</span><span class="metric-symbol coral">＋</span></div>
+        <div class="metric-value metric-word">Новый</div>
+        <div class="metric-caption">материал можно добавить в любой момент</div>
+        <a href="/lessons/new">Создать урок <span>→</span></a>
+    </article>
+</section>
+
+<section class="section-heading">
+    <div><div class="eyebrow">ПОСЛЕДНИЕ МАТЕРИАЛЫ</div><h2>Недавно добавленные</h2></div>
+    <a class="text-link" href="/lessons">Вся библиотека <span>↗</span></a>
+</section>
+
+{% if recent_lessons %}
+<div class="recent-list">
+    {% for lesson in recent_lessons %}
+    <a class="recent-item" href="/lessons/{{ lesson.video_id }}">
+        <div class="lesson-thumb">✦</div>
+        <div class="recent-main"><b>{{ lesson.title }}</b><small>{{ lesson.course }} · {{ lesson.author.fio if lesson.author else "Автор не указан" }}</small></div>
+        <span class="status-pill">{{ lesson.status }}</span>
+        <span class="recent-date">{{ lesson.date }}</span><span class="recent-arrow">↗</span>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-panel compact-empty">
+    <div class="empty-illustration">✳</div>
+    <h3>Библиотека пока чистый лист</h3>
+    <p>Добавьте первый видеоурок — он сохранится в PostgreSQL и появится в списке материалов.</p>
+    <a href="/lessons/new" class="btn btn-accent">Добавить первый урок <span>→</span></a>
+</div>
+{% endif %}
+{% endblock %}

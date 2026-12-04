@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="denied-wrap">
+    <div class="denied-card">
+        <div class="denied-icon">!</div>
+        <div class="eyebrow">ПРОВЕРКА ДАННЫХ · {{ error.code }}</div>
+        <h1>{{ error.heading }}</h1>
+        <p>{{ error.message }}</p>
+        <div class="denied-code"><span>КОД ОТВЕТА</span><b>{{ error.code }}</b></div>
+        <div class="denied-actions">
+            <a href="/lessons/new" class="btn btn-accent">Вернуться к форме <span>↗</span></a>
+            <a href="/lessons" class="btn btn-outline-dark">В библиотеку</a>
+        </div>
+    </div>
+    <div class="denied-side"><div class="denied-big-mark">m.</div><h2>Сначала качество,<br><em>потом публикация.</em></h2><p>Система проверяет обязательные данные, чтобы библиотека оставалась аккуратной и понятной.</p></div>
+</div>
+{% endblock %}

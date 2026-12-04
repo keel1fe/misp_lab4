@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-intro">
+    <div><div class="eyebrow"><span class="eyebrow-line"></span> ДАННЫЕ В РЕАЛЬНОМ ВРЕМЕНИ</div>
+    <h1>Обзор библиотеки</h1>
+    <p class="lead-copy">Сводная информация о материалах, которые уже сохранены в системе.</p></div>
+    <a href="/lessons" class="btn btn-outline-dark">Открыть библиотеку ↗</a>
+</section>
+
+<section class="overview-grid">
+    <article class="overview-card overview-highlight">
+        <div class="overview-label">ВСЕГО ВИДЕОУРОКОВ <span>01</span></div>
+        <div class="overview-number">{{ lessons_count }}</div>
+        <p>Количество записей в таблице <code>lessons</code> базы PostgreSQL.</p>
+        <div class="overview-decoration">✳</div>
+    </article>
+    <article class="overview-card">
+        <div class="overview-label">КУРСЫ В БИБЛИОТЕКЕ <span>02</span></div>
+        <div class="overview-number">{{ course_stats|length }}</div>
+        <p>Различных направлений, представленных в сохранённых уроках.</p>
+        <div class="overview-mini-icon">◫</div>
+    </article>
+</section>
+
+<section class="section-heading">
+    <div><div class="eyebrow">СТРУКТУРА КОНТЕНТА</div><h2>Уроки по направлениям</h2></div>
+    <span class="data-source">ИСТОЧНИК: POSTGRESQL · LESSONS</span>
+</section>
+
+<div class="course-panel">
+    {% if course_stats %}
+        {% for item in course_stats %}
+        <div class="course-row">
+            <div class="course-name">{{ item.name }}</div>
+            <div class="course-track"><div class="course-fill" style="width: {{ (item.count / max_course_count * 100)|round|int }}%"></div></div>
+            <div class="course-count">{{ item.count }} <small>ур.</small></div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="empty-inline"><span>✳</span><div><b>Пока нет данных для распределения</b><small>После добавления уроков здесь появятся направления и количество материалов в каждом курсе.</small></div></div>
+    {% endif %}
+</div>
+
+<div class="note-panel">
+    <span class="note-icon">i</span>
+    <div><b>О составе аналитики</b><p>В версии 0.0.4 отображаются показатели, которые можно достоверно получить из текущей модели PostgreSQL: число уроков и их распределение по курсам. Метрики перемоток, вовлечённости и эмоций пока не рассчитываются, поскольку соответствующие события ещё не сохраняются в базе.</p></div>
+</div>
+{% endblock %}

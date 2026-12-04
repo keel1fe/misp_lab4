@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-intro">
+    <div><div class="eyebrow"><span class="eyebrow-line"></span> УЧЕБНЫЕ МАТЕРИАЛЫ</div>
+    <h1>Библиотека уроков</h1>
+    <p class="lead-copy">Все видеоуроки онлайн-школы в одном пространстве.</p></div>
+    <a href="/lessons/new" class="btn btn-accent"><span class="btn-plus">＋</span> Добавить урок</a>
+</section>
+
+<div class="toolbar-panel">
+    <form method="get" action="/lessons" class="filter-form">
+        <label for="course-filter">Направление</label>
+        <select id="course-filter" name="course" class="form-select">
+            <option value="">Все курсы</option>
+            {% for c in courses %}<option value="{{ c }}" {% if c == selected_course %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-dark-soft" type="submit">Применить фильтр</button>
+        {% if selected_course %}<a class="clear-filter" href="/lessons">Сбросить</a>{% endif %}
+    </form>
+    <div class="result-count"><b>{{ lessons|length }}</b> материалов</div>
+</div>
+
+{% if lessons %}
+<div class="lesson-grid">
+    {% for lesson in lessons %}
+    <a class="lesson-card" href="/lessons/{{ lesson.video_id }}">
+        <div class="lesson-cover cover-{{ loop.index0 % 4 }}">
+            <span class="cover-number">LESSON / {{ "%02d"|format(loop.index) }}</span>
+            <span class="cover-symbol">{% if loop.index0 % 2 == 0 %}✳{% else %}◒{% endif %}</span>
+            <span class="cover-course">{{ lesson.course }}</span>
+        </div>
+        <div class="lesson-card-body">
+            <div class="lesson-meta"><span>{{ lesson.date }}</span><span class="status-pill">{{ lesson.status }}</span></div>
+            <h3>{{ lesson.title }}</h3>
+            <p>{{ lesson.description or "Описание для этого урока пока не добавлено." }}</p>
+            <div class="lesson-card-footer"><span>{{ lesson.author.fio if lesson.author else "Автор не указан" }}</span><span class="card-arrow">↗</span></div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-panel">
+    <div class="empty-illustration">✳</div>
+    <div class="eyebrow">ЗДЕСЬ НАЧИНАЕТСЯ НОВАЯ ГЛАВА</div>
+    <h2>{% if selected_course %}В этом курсе пока нет уроков{% else %}Библиотека готова к первому уроку{% endif %}</h2>
+    <p>{% if selected_course %}Попробуйте выбрать другой курс или сбросить фильтр.{% else %}Добавьте первый видеоурок. После сохранения он появится здесь автоматически — данные будут прочитаны из PostgreSQL.{% endif %}</p>
+    <div class="empty-actions">
+        {% if selected_course %}<a href="/lessons" class="btn btn-outline-dark">Сбросить фильтр</a>{% endif %}
+        <a href="/lessons/new" class="btn btn-accent">Добавить видеоурок <span>→</span></a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
